@@ -1,4 +1,4 @@
-# Abyss Explorer: Deep Sea Adventure
+# Abyss Explorer: Deep Sea River Expedition
 **Proyek Akhir Praktikum Grafika Komputer (OpenGL 3D & FreeGLUT - C++)**  
 **S-1 Ilmu Komputer - Universitas Sumatera Utara**  
 **Dosen Pengampu:** Herriance, S.T., M.Kom.
@@ -9,114 +9,75 @@
 1. **Frito Radestya S. (241401030)**  
    *Fokus:* Pemodelan 3D Kapal Selam & Peti Harta Karun, Isolasi Matriks Baling-baling, Sistem Pencahayaan Dual (`GL_LIGHT0` & `GL_LIGHT1` Spotlight).
 2. **Muhammad Al Farel Azhar (241401009)**  
-   *Fokus:* Pemodelan Biota Laut (Kawanan Ikan, 8 Titik Terumbu Karang, Formasi Batu Palung), Partikel Gelembung 3D, Sistem Interaktivitas & Navigasi Input.
+   *Fokus:* Pemodelan Biota Laut (Kawanan Ikan Patroli, Terumbu Karang, Formasi Batu & Ngarai Sungai), Partikel Gelembung & Arus 3D, Sistem Ketahanan & Navigasi Input.
 
 ---
 
-## Ringkasan Fitur Sesuai Rancangan Proposal (PPT)
+## Fitur Utama & Mekanik Tantangan Eksplorasi
 
-### 1. Visual & Atmosfer Bawah Laut Realistis
-- **Kabut Palung Laut Dalam (`GL_FOG`)**: Mode `GL_EXP2` dengan warna *abyssal indigo* (`0.015, 0.065, 0.14`) menciptakan gradasi kedalaman samudra.
-- **Pencahayaan Permukaan (`GL_LIGHT0`)**: Sumber cahaya ambient & directional dari atas permukaan laut dengan filter biru kehijauan.
-- **Lampu Sorot Kapal Selam (`GL_LIGHT1` Spotlight)**: Lampu sorot halogen yang menempel di haluan kapal selam dengan sudut kerucut (*cutoff* 32°), eksponen sorot 25.0, atenuasi jarak, dan berkas sinar volumetrik semi-transparan. Dapat dinyalakan/dimatikan dengan tombol `F1`.
-- **Dasar Laut & Efek Caustics**: Kontur palung bergelombang dengan kerlip riak cahaya dinamis (*caustics wave*).
+### 1. Eksplorasi Ngarai Sungai Bawah Laut Berkelok (*Winding Underwater River Canyon*)
+- **Topografi Alur Sungai Berkelok (*S-Curve Canyon*)**: Dunia permainan dirancang menyerupai sungai ngarai bawah laut yang berkelok-kelok tajam diapit dinding tebing batu tinggi di sisi kiri dan kanan.
+- **Eksplorasi Progresif 4 Zona Kedalaman**:
+  - `Zona 1: Hulu Sungai Karang` (`0 - 110 m`)
+  - `Zona 2: Jeram Ngarai Sempit` (`110 - 260 m`)
+  - `Zona 3: Arus Bioluminescent` (`260 - 450 m`)
+  - `Zona 4: Palung Sungai Abyssal` (`450 m+`)
+- **Streaming Ekosistem Sungai & Aliran Arus**: Terumbu karang, batu tebing, batu rintangan tengah sungai, kawanan ikan patroli, garis aliran arus (*current flow streaks*), dan gelembung 3D terus tergenerasi mulus sepanjang alur sungai sejauh apa pun pemain menjelajah.
+- **Jejak Peti Harta Karun Hilir**: Setiap kali peti berhasil diambil, peti harta karun berikutnya muncul lebih jauh di tikungan hilir sungai dengan suar cahaya emas.
 
-### 2. Pemodelan 5 Objek 3D Primitif GLUT (Slide 02 & 03)
-1. **Kapal Selam Peneliti (Research Submarine)**:
-   - Lambung utama & jendela pengamat: `glutSolidSphere` (elipsoid & bola cembung).
-   - Menara dek observasi, periskop, bilah baling-baling, dan sirip kemudi: `glutSolidCube`.
-   - Dudukan moncong lampu sorot depan: `glutSolidCone` + bola lampu berpendar.
-   - Baling-baling 4 bilah di buritan berputar dinamis dengan isolasi matriks `glPushMatrix()`.
-2. **Kawanan Ikan Laut (Marine Biota Fish)**:
-   - Badan elipsoid memanjang: `glutSolidSphere`.
-   - Mata ikan (sclera putih + pupil hitam): `glutSolidSphere`.
-   - Ekor mengayun (*tail wagging*) & sirip renang: `glutSolidCone` & `glutSolidCube` yang bergerak sinusoidal diisolasi dengan `glPushMatrix()`.
-3. **Terumbu Karang (Coral Reefs)**:
-   - Tersebar presisi di 8 koordinat dasar laut palung.
-   - Kombinasi bongkahan dasar `glutSolidSphere` dan cabang-cabang mekar `glutSolidCone` beraneka warna.
-   - Mengayun lembut mengikuti arus air (*swaying motion*).
-4. **Batu Dasar Laut (Sea Rocks)**:
-   - Mengitari perimeter palung samudra.
-   - Primitif `glutSolidDodecahedron` dengan kemiringan 3 sumbu dan variasi skala pipih/besar.
-   - Merespons rotasi lingkungan via tombol `Q`/`E`.
-5. **Peti Harta Karun & Gelembung 3D**:
-   - **Peti Emas**: Kotak peti `glutSolidCube`, tutup lengkung, sabuk logam, dan gembok emas `glutSolidSphere`. Berputar anggun (*spin*) dan berdenyut (*pulse*).
-   - **Gelembung Udara 3D**: Partikel `glutSolidSphere` semi-transparan yang melayang naik, membesar seiring berkurangnya tekanan air laut, bergoyang alami, dan menyembur deras saat tombol `SPACE` (*boost*) ditekan.
+### 2. Tantangan Ketahanan Kapal Selam (*Submarine Hull Integrity & Survival*)
+- **Bar Ketahanan Kapal Selam (*Dual-Layer Hull Bar*)**: Ditampilkan secara menonjol pada kokpit tengah lengkap dengan ikon perisai, status kondisi (`KONDISI PRIMA`, `WASPADA - LAMBUNG RETAK`, `KRITIS - BAHAYA HANCUR!`), persentase ketahanan, serta efek animasi *trauma bar* saat menerima kerusakan.
+- **Sumber Tantangan & Kerusakan**:
+  - **Senggolan Ikan Patroli Sungai**: Mengakibatkan kerusakan **`-18%`** pada ketahanan lambung (atau **`-24%`** saat menabrak dalam kecepatan *Turbo Boost*), disertai guncangan kamera (*screen shake*), *vignette* merah, dan turbulensi daya dorong sementara.
+  - **Benturan Batu Rintangan Tengah Sungai**: Menabrak formasi batu di dasar alur sungai mengurangi ketahanan **`-14%`** dan memantulkan kapal.
+  - **Goresan Dinding Tebing Ngarai**: Menghantam tebing kiri/kanan sungai pada kecepatan tinggi menggores lambung sebesar **`-8%` s/d `-16%`**.
+  - **Indikator Kebocoran Kritis**: Saat ketahanan di bawah `35%`, lampu darurat periskop berkedip cepat dan lambung kapal mengeluarkan gelembung kebocoran udara.
+- **Mekanik Pemulihan (*Risk vs Reward*)**: Mengambil **Peti Harta Karun Emas** memberikan skor sekaligus memperbaiki ketahanan lambung sebesar **`+12%`**.
+- **Layar *Game Over* (`KAPAL SELAM RUSAK`)**: Jika ketahanan mencapai `0%`, ekspedisi terhenti dan menampilkan laporan pencapaian (total peti, jarak sungai dijelajahi, zona tercapai, serta opsi *Coba Lagi*).
 
-### 3. Transformasi Geometri Lengkap (Slide 04)
-- **Translasi (`glTranslatef`)**: Navigasi kapal bebas X/Y/Z, lintasan renang ikan melingkar & vertikal, relokasi peti acak saat diambil, gelembung naik.
-- **Rotasi (`glRotatef`)**: Belok Yaw, menukik Pitch, miring Roll, putaran baling-baling kapal, kibasan ekor ikan, ayunan arus karang, kemiringan batu, putaran kilau peti.
-- **Skalasi (`glScalef`)**: Skala kapal selam (`PgUp`/`PgDn`), skala biota laut (`Home`/`End`), skala global (`+`/`-`), elipsoid ikan, ekspansi gelembung.
+### 3. Desain UI/UX Modern (*Deep Abyssal Sci-Fi Telemetry*)
+- **Interactive Main Menu, Pause Menu (`ESC`/`P`), & Modal (`H`/`TAB`)** dengan dukungan klik mouse maupun navigasi keyboard.
+- **Live River Sonar Radar**: Radar melingkar di kiri-bawah menggambar **garis lekukan dinding sungai kiri & kanan** secara *real-time*, posisi batu rintangan, ikan patroli (merah saat dekat), dan sinyal emas peti harta karun.
+- **Tactical Compass & 3D Target Waypoint**: Pita kompas dengan indikator nama zona sungai aktif serta penanda berlian emas langsung di atas peti harta karun (`gluProject`).
+- **Kamera Anti-Clip Tebing**: Sistem *Chase Camera* dan *Orbit 360°* dilengkapi pencegah tembus dinding ngarai sungai di tikungan tajam.
 
-### 4. Sistem Kamera Ganda
-- **Mode 1: Follow Chase Camera (Third Person)**: Mengikuti pergerakan kapal selam secara halus dan sinematis.
-- **Mode 2: Free Orbit Camera 360°**: Mengitari kapal selam bebas dari sudut pandang manapun menggunakan tombol `I`/`J`/`K`/`L`.
-- **Toggle**: Ditekan tombol `C` untuk beralih mode kapan saja.
-
-### 5. Mekanik Permainan & 2D HUD (Heads-Up Display)
-- **Deteksi Tabrakan Peti Harta Karun**: Jika kapal selam mendekati peti harta karun (< radius jangkauan), skor bertambah dan peti berelokasi secara otomatis ke koordinat acak baru di dasar laut.
-- **Peringatan Tabrakan Biota Ikan**: Mendeteksi tabrakan fisik antara kapal selam dengan kawanan ikan laut dan menampilkan indikator peringatan bahaya di layar.
-- **HUD 2D Terpadu**:
-  - Judul proyek & identitas mahasiswa.
-  - Jumlah peti harta karun terkumpul.
-  - Indikator kedalaman (*Depth meter*).
-  - Kecepatan navigasi & status *Boost*.
-  - Status Lampu Sorot (`F1`: NYALA / PADAM).
-  - Mode Kamera aktif.
-  - Pengali skala geometri (*Global, Submarine, Biota*).
-  - Panel bantuan tombol navigasi.
+### 4. Pemodelan 5 Objek 3D Primitif GLUT & Transformasi Lengkap
+1. **Kapal Selam Peneliti**: `glutSolidSphere`, `glutSolidCube`, `glutSolidCone`, serta 4 bilah baling-baling dengan isolasi matriks `glPushMatrix()`.
+2. **Kawanan Ikan Patroli**: `glutSolidSphere`, `glutSolidCone`, & `glutSolidCube` dengan kibasan ekor sinusoidal `glPushMatrix()`.
+3. **Terumbu Karang Sungai**: Kombinasi `glutSolidSphere` & cabang `glutSolidCone` 8 warna rancangan yang mengayun mengikuti arus sungai.
+4. **Batu Tebing & Rintangan Sungai**: `glutSolidDodecahedron` dengan variasi kemiringan 3 sumbu dan skala.
+5. **Peti Harta Karun & Gelembung 3D**: `glutSolidCube` + `glutSolidSphere` lengkap dengan cincin sonar emas dan gelembung transparan.
 
 ---
 
 ## Panduan Kontrol Lengkap
 
-| Tombol | Fungsi |
+| Input / Tombol | Fungsi |
 | :--- | :--- |
-| **Panah Atas / Bawah** | Maju / Mundur (*Forward / Reverse*) |
-| **Panah Kiri / Kanan** | Belok Hadap Kiri / Kanan (*Yaw Rotation*) |
-| **W / S** | Naik / Turun Kedalaman Laut (*Depth Pitch*) |
-| **A / D** | Geser Samping Kiri / Kanan (*Strafe*) |
-| **Q / E** | Miring Kapal (*Roll*) & Rotasi Lingkungan Batu |
-| **SPACE** | Kecepatan Penuh (*Boost*) & Semburan Gelembung Baling-baling |
-| **F1** | Nyalakan / Matikan Lampu Sorot Kapal (*GL_LIGHT1 Spotlight*) |
+| **Klik Kiri Mouse** | Memilih tombol pada Menu Utama, Pause, Game Over, Modal, & Pil HUD |
+| **Drag Mouse + Scroll** | Memutar Kamera *Free Orbit 360°* & mengatur jarak *Zoom* kamera |
+| **Panah Atas / Bawah** | Maju / Mundur Menyusuri Alur Sungai (*Smooth Hold 60 FPS*) |
+| **Panah Kiri / Kanan** | Belok Mengikuti Kelokan Sungai (*Yaw Rotation & Dynamic Banking*) |
+| **W / S** | Naik / Turun Kedalaman menghindari batu dasar (*Depth Pitch*) |
+| **A / D** | Geser Samping Kiri / Kanan menghindari ikan (*Strafe*) |
+| **Q / E** | Miring Kapal (*Roll*) & Rotasi Lokal Batu |
+| **SPACE (Tahan)** | *Turbo Boost* Kecepatan Penuh & Semburan Gelembung |
+| **F1** | Nyalakan / Padamkan Lampu Sorot Kapal (*GL_LIGHT1 Spotlight*) |
 | **C** | Ganti Mode Kamera (*Follow Chase* <-> *Free Orbit 360°*) |
-| **I / K** | Kamera Orbit Menunduk / Mendongak (*Pitch Up / Down*) |
-| **J / L** | Kamera Orbit Putar Kiri / Kanan (*Yaw Left / Right*) |
-| **Page Up / Page Down** | Perbesar / Perkecil Ukuran Kapal Selam |
+| **I / J / K / L** | Putar Kamera *Orbit 360°* via Keyboard |
+| **Page Up / Page Down** | Perbesar / Perkecil Ukuran Geometri Kapal Selam |
 | **Home / End** | Perbesar / Perkecil Ukuran Biota Laut (Ikan & Terumbu Karang) |
-| **+ / -** | Skala Global Semua Objek Dunia 3D |
-| **R** | Reset Posisi, Simulasi & Skor Permainan |
-| **ESC** | Keluar dari Aplikasi |
+| **+ / -** | Skala Global Seluruh Objek Dunia 3D |
+| **R** | Reset Ekspedisi ke Hulu Sungai & Pulihkan Ketahanan 100% |
+| **H** | Buka / Tutup Modal Panduan Kontrol & Survival |
+| **TAB** | Buka / Tutup Modal Profil Tim Pengembang & Proyek |
+| **F2** | Mode Sinematik (Sembunyikan / Tampilkan HUD) |
+| **F11** | Mode Layar Penuh (*Fullscreen Toggle*) |
+| **ESC / P** | Buka Menu Jeda (*Pause*) / Kembali |
 
 ---
 
-## Petunjuk Menjalankan di Visual Studio
+## Petunjuk Menjalankan
 
-> ⚠️ **PENTING:** Buka file **`AbyssExplorer.sln`**, **JANGAN** membuka foldernya lewat *File → Open → Folder*.
-> Kalau yang terbuka hanya folder, jendela **Solution Explorer** akan bertuliskan **"Folder View"** dan tombol **F5 tidak akan bisa menjalankan apa pun** (muncul pesan *"This project may be compatible for remote development"*). Itu bukan project, hanya penampil file.
-
-Langkah yang benar:
-
-1. Tutup Visual Studio. Hapus folder `.vs` di `D:\Project UAS Grafkom` (folder tersembunyi) agar cache lama hilang.
-2. Buka Visual Studio → **File → Open → Project/Solution…**
-3. Pilih **`D:\Project UAS Grafkom\AbyssExplorer.sln`** → **Open**.
-4. Pastikan **Solution Explorer** menampilkan pohon: *Solution 'AbyssExplorer' → AbyssExplorer → Source Files → main.cpp* (bukan tulisan "Folder View").
-5. Pastikan toolbar menampilkan **`Debug`** dan **`x86`**.
-6. Tekan **F5** (atau **`Ctrl + F5`**).
-
-### Kalau masih tidak bisa: pakai `run.bat`
-
-Klik dua kali **`run.bat`** di folder project. Script ini otomatis mencari compiler Visual Studio, mengompilasi `main.cpp`, menyalin `freeglut.dll`, lalu langsung menjalankan program — tanpa perlu membuka IDE sama sekali.
-
-### Troubleshooting
-
-- **Solution Explorer bertulis "Folder View" / toolbar menampilkan nama folder**  
-  Berarti yang dibuka adalah folder, bukan solution. Ulangi langkah 2–3 di atas.
-- **"unresolved external symbol __imp_glutInit..."**  
-  Platform salah (x64). Library `freeglut.lib` di project ini hanya versi 32-bit, jadi **wajib x86**. Konfigurasi x64 sudah dihapus dari solution.
-- **"The code execution cannot proceed because freeglut.dll was not found"**  
-  Lakukan **Build → Rebuild Solution**; Post-Build Event menyalin DLL otomatis ke `Debug\` / `Release\`.
-- **"cannot start debugging because the debug target is missing"**  
-  Klik kanan project **AbyssExplorer** di Solution Explorer → **Set as Startup Project**.
-- **Error C4996 (sprintf)**  
-  Sudah ditangani dengan `#define _CRT_SECURE_NO_WARNINGS` di baris pertama `main.cpp`.
+1. **Lewat Visual Studio**: Buka **`AbyssExplorer.sln`** -> pastikan konfigurasi **`Debug`** / **`Release`** dan **`x86`** -> tekan **F5**.
+2. **Lewat `run.bat`**: Klik dua kali **`run.bat`** untuk kompilasi otomatis dan langsung bermain.
