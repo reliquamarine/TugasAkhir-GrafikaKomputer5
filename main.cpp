@@ -8,7 +8,7 @@
  * 2. Muhammad Al Farel Azhar (241401009) - Navigasi & Biota Laut (Ikan, Karang, Batu, Gelembung)
  *
  * S-1 Ilmu Komputer - Universitas Sumatera Utara
- * Dosen Pengampu: Herriance, S.T., M.Kom.
+ * Praktikum Grafika Komputer - Lab 5
  * ==============================================================================
  */
 
@@ -2300,7 +2300,7 @@ void drawMainMenuOverlay(float fW, float fH) {
     drawShadowText(42.0f, 24.0f, GLUT_BITMAP_HELVETICA_10, COL_TEXT_MAIN,
                    "Tim: 1. Frito Radestya S. (241401030)   |   2. Muhammad Al Farel Azhar (241401009)", ALIGN_LEFT);
     drawShadowText(fW - 42.0f, 32.0f, GLUT_BITMAP_HELVETICA_12, COL_GOLD_BRIGHT,
-                   "Dosen Pengampu: Herriance, S.T., M.Kom.", ALIGN_RIGHT);
+                   "Lab 5  |  Praktikum Grafika Komputer", ALIGN_RIGHT);
 }
 
 void drawPauseOverlay(float fW, float fH) {
@@ -2490,7 +2490,7 @@ void drawCreditsModal(float fW, float fH) {
     drawShadowText(fW * 0.5f, my + mh - 68.0f, GLUT_BITMAP_HELVETICA_12, COL_CYAN_NEON,
                    "Proyek Akhir Praktikum Grafika Komputer  |  S-1 Ilmu Komputer Universitas Sumatera Utara", ALIGN_CENTER);
     drawShadowText(fW * 0.5f, my + mh - 88.0f, GLUT_BITMAP_HELVETICA_12, COL_TEXT_MAIN,
-                   "Dosen Pengampu: Herriance, S.T., M.Kom.", ALIGN_CENTER);
+                   "Lab 5  |  Praktikum Grafika Komputer", ALIGN_CENTER);
 
     float cardW = (mw - 76.0f) * 0.5f;
     float cardH = 195.0f;
@@ -3604,7 +3604,7 @@ int main(int argc, char** argv) {
 
     printf("=================================================================\n");
     printf(" ABYSS EXPLORER: DEEP SEA RIVER EXPEDITION\n");
-    printf(" Proyek Akhir Praktikum Grafika Komputer\n");
+    printf(" Proyek Akhir Praktikum Grafika Komputer - Lab 5\n");
     printf(" 1. Frito Radestya S.        (241401030)\n");
     printf(" 2. Muhammad Al Farel Azhar (241401009)\n");
     printf(" S-1 Ilmu Komputer - Universitas Sumatera Utara\n");
