@@ -1,7 +1,7 @@
 # Abyss Explorer: Deep Sea River Expedition
 **Proyek Akhir Praktikum Grafika Komputer (OpenGL 3D & FreeGLUT - C++)**  
 **S-1 Ilmu Komputer - Universitas Sumatera Utara**  
-**Dosen Pengampu:** Herriance, S.T., M.Kom.
+**Praktikum:** Lab 5
 
 ---
 
